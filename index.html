@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse - Environmental Emergency Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+    <link rel="stylesheet" href="demo5.css">
+</head>
+<body data-state="peak">
+
+    <canvas id="simulation-canvas"></canvas>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-smog"></i> EcoPulse Core
+        </div>
+        
+        <div class="scenarios-container">
+            <button class="scenario-btn active" data-target="peak">
+                <i class="fa-solid fa-skull-crossbones"></i> Peak Pollution
+            </button>
+            <button class="scenario-btn" data-target="moderate">
+                <i class="fa-solid fa-triangle-exclamation"></i> Moderate
+            </button>
+            <button class="scenario-btn" data-target="safe">
+                <i class="fa-solid fa-shield-heart"></i> Safe State
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="left-column">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-gauge-high"></i> Air Quality Assessment Index (AQI)
+                </div>
+                <div class="aqi-scale-container">
+                    <div class="aqi-display" id="aqi-value">445</div>
+                    <div class="aqi-status-text" id="aqi-status">Severe Hazardous</div>
+                    <div class="scale-bar">
+                        <div class="scale-pointer" id="aqi-pointer" style="left: 88%;"></div>
+                    </div>
+                    <div class="scale-labels">
+                        <span>0 (Safe)</span>
+                        <span>150 (Mod)</span>
+                        <span>500 (Critical)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="flex: 1;">
+                <div class="card-title">
+                    <i class="fa-solid fa-chart-simple"></i> Volumetric Gas Distribution Balance
+                </div>
+                <div style="position: relative; width: 100%; height: 100%; min-height: 220px;">
+                    <canvas id="histogramChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="right-column">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-map-location-dot"></i> Geographical Diffusion Tracking Plume
+                </div>
+                <div class="map-wrapper">
+                    <div id="map-canvas"></div>
+                </div>
+            </div>
+
+            <div class="phone-integration-flex">
+                <div class="smartphone-chassis-wrapper">
+                    <div class="smartphone-chassis vibrate" id="phone-chassis-element">
+                        <div class="phone-speaker-notch"></div>
+                        <div class="phone-screen-display emergency-bg" id="phone-screen-element">
+                            <div class="phone-time-header"><i class="fa-solid fa-signal"></i> 5G &nbsp;&nbsp;&nbsp; 12:42 PM</div>
+                            
+                            <div class="phone-alert-bubble active-popup" id="phone-popup-msg">
+                                <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px; font-weight:700; font-size:0.75rem; color:#fca5a5;">
+                                    <i class="fa-solid fa-circle-exclamation"></i> CRITICAL WARNING
+                                </div>
+                                <p style="font-size:0.68rem; font-weight:500; line-height:1.25;">
+                                    AQI has crossed 400 in Haraginadoni. Avoid all outdoor physical activity. Keep windows shut.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="justify-content: space-between;">
+                    <div class="card-title">
+                        <i class="fa-solid fa-circle-nodes"></i> Operation Insights
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-temperature-three-quarters"></i></div>
+                            <div class="feature-info"><p>Local Temp</p><h4 id="feat-temp">36.8 °C</h4></div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+                            <div class="feature-info"><p>Mobile Alerts</p><h4 id="feat-alert" style="color:#ef4444;">ACTIVE DISPATCH</h4></div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                            <div class="feature-info"><p>Primary Particulate</p><h4 id="feat-gas">PM 2.5</h4></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="demo5.js"></script>
+</body>
+</html>
